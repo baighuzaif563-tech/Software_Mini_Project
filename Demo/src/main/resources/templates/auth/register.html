@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Student registration</title>
+</head>
+<body>
+<main>
+	<h1>Create your student account</h1>
+	<p th:if="${registrationSuccess}" role="status">Registration successful. Your account has been created.</p>
+	<form th:action="@{/register}" th:object="${registrationForm}" method="post">
+		<div>
+			<label for="name">Name</label>
+			<input id="name" type="text" th:field="*{name}" required maxlength="100">
+			<p th:errors="*{name}" role="alert"></p>
+		</div>
+		<div>
+			<label for="email">Email</label>
+			<input id="email" type="email" th:field="*{email}" required maxlength="254">
+			<p th:errors="*{email}" role="alert"></p>
+		</div>
+		<div>
+			<label for="password">Password</label>
+			<input id="password" type="password" th:field="*{password}" required minlength="8" maxlength="72" autocomplete="new-password">
+			<p th:errors="*{password}" role="alert"></p>
+		</div>
+		<button type="submit">Register</button>
+	</form>
+</main>
+</body>
+</html>
