@@ -45,4 +45,4 @@ Allow a student to register an account with a unique email and securely stored p
 
 ### Next day
 
-Day 2: implement student login and logout using Spring Security.
+Day 2: implement student login and logout using plain Spring MVC and `HttpSession`.
